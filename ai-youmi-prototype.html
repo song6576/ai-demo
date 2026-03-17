@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai有米 - 首页设计草图</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 苹果风格字体和基础设置 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 模拟手机外壳 */
+        .phone-mockup {
+            width: 390px;
+            height: 844px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #e5e5ea;
+        }
+
+        /* 隐藏滚动条 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 毛玻璃效果 */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* 苹果风平滑阴影 */
+        .apple-shadow {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+        
+        .apple-shadow-hover:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        /* 突出显示的Tab栏按钮 */
+        .tab-prominent {
+            background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+            box-shadow: 0 8px 16px rgba(0, 122, 255, 0.3);
+            color: white;
+            transform: translateY(-10px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-mockup">
+        <!-- 状态栏占位 -->
+        <div class="h-12 w-full flex justify-between items-center px-6 text-xs font-semibold z-50 glass-effect absolute top-0">
+            <span>9:41</span>
+            <div class="flex space-x-2">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="flex-1 overflow-y-auto hide-scrollbar pt-12 pb-24 bg-[#fbfbfd]">
+            
+            <!-- 头部标题 -->
+            <div class="px-6 pt-4 pb-2">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">Ai有米</h1>
+                <p class="text-gray-500 text-sm mt-1">你的智能获客与赚米助手</p>
+            </div>
+
+            <!-- 1. 轮播图 (Apple风格的圆角和留白) -->
+            <div class="px-6 py-4">
+                <div class="relative w-full h-48 rounded-[24px] overflow-hidden apple-shadow">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <h2 class="text-2xl font-bold mb-2">开启智能轻创</h2>
+                            <p class="text-sm opacity-90">AI赋能，让变现更简单</p>
+                        </div>
+                    </div>
+                    <!-- 轮播图指示器 -->
+                    <div class="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+                        <div class="w-4 h-1.5 bg-white rounded-full"></div>
+                        <div class="w-1.5 h-1.5 bg-white/50 rounded-full"></div>
+                        <div class="w-1.5 h-1.5 bg-white/50 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 三大板块 -->
+            <div class="px-6 py-2">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">核心业务</h3>
+                <div class="flex flex-col space-y-4">
+                    <!-- 板块 1: 流量获客 (大卡片) -->
+                    <div class="bg-white rounded-[24px] p-5 apple-shadow apple-shadow-hover flex items-center cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center text-2xl mr-4">
+                            <i class="fa-solid fa-magnet"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-gray-900">流量获客</h4>
+                            <p class="text-xs text-gray-500 mt-1 line-clamp-2">精准锁定目标用户，打破流量瓶颈，实现全域高效引流。</p>
+                        </div>
+                    </div>
+
+                    <!-- 小卡片网格 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- 板块 2: 项目赚米 -->
+                        <div class="bg-white rounded-[24px] p-5 apple-shadow apple-shadow-hover cursor-pointer flex flex-col justify-between h-36">
+                            <div class="w-10 h-10 rounded-full bg-green-50 text-green-500 flex items-center justify-center text-lg mb-2">
+                                <i class="fa-solid fa-sack-dollar"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-gray-900">项目赚米</h4>
+                                <p class="text-xs text-gray-500 mt-1">严选优质变现项目</p>
+                            </div>
+                        </div>
+
+                        <!-- 板块 3: 轻创商学院 -->
+                        <div class="bg-white rounded-[24px] p-5 apple-shadow apple-shadow-hover cursor-pointer flex flex-col justify-between h-36">
+                            <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center text-lg mb-2">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-gray-900">轻创商学院</h4>
+                                <p class="text-xs text-gray-500 mt-1">小白到大咖的进阶</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Tabbar 底部导航栏 -->
+        <div class="absolute bottom-0 w-full h-24 glass-effect border-t border-gray-200/50 pb-6 px-6 flex justify-between items-center z-50 rounded-b-[32px]">
+            <!-- 首页 -->
+            <div class="flex flex-col items-center justify-center w-16 cursor-pointer text-blue-500" onclick="window.location.href='ai-youmi-prototype.html'">
+                <i class="fa-solid fa-house text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">首页</span>
+            </div>
+
+            <!-- 分享赚米 (突出显示) -->
+            <div class="relative flex flex-col items-center justify-center cursor-pointer group" onclick="window.location.href='ai-youmi-share-prototype.html'">
+                <div class="w-14 h-14 rounded-full tab-prominent flex items-center justify-center border-4 border-white/50 backdrop-blur-md">
+                    <i class="fa-solid fa-share-nodes text-2xl"></i>
+                </div>
+                <span class="text-[10px] font-bold text-gray-900 mt-1">分享赚米</span>
+            </div>
+
+            <!-- 我的 -->
+            <div class="flex flex-col items-center justify-center w-16 cursor-pointer text-gray-400 hover:text-gray-900 transition-colors" onclick="window.location.href='ai-youmi-profile-prototype.html'">
+                <i class="fa-solid fa-user text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">我的</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

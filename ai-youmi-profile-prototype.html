@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai有米 - 我的页面</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 苹果风格字体和基础设置 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 模拟手机外壳 */
+        .phone-mockup {
+            width: 390px;
+            height: 844px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #e5e5ea;
+        }
+
+        /* 隐藏滚动条 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 毛玻璃效果 */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* 苹果风平滑阴影 */
+        .apple-shadow {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+        
+        .apple-shadow-hover:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        /* 突出显示的Tab栏按钮 */
+        .tab-prominent {
+            background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+            box-shadow: 0 8px 16px rgba(0, 122, 255, 0.3);
+            color: white;
+            transform: translateY(-10px);
+        }
+
+        /* VIP金卡渐变 */
+        .vip-gradient {
+            background: linear-gradient(135deg, #F6D365 0%, #FDA085 100%);
+        }
+        
+        .text-vip {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA771C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* 会员卡片暗色渐变 */
+        .dark-card-gradient {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-mockup">
+        <!-- 状态栏占位 -->
+        <div class="h-12 w-full flex justify-between items-center px-6 text-xs font-semibold z-50 glass-effect absolute top-0 text-gray-900">
+            <span>9:41</span>
+            <div class="flex space-x-2">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="flex-1 overflow-y-auto hide-scrollbar pb-24 bg-[#fbfbfd]">
+            
+            <!-- 头部背景与用户信息 (1. 用户头像、手机号、会员等级、到期时间) -->
+            <div class="relative pt-16 pb-6 px-6 bg-white rounded-b-[32px] apple-shadow z-10">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        <!-- 默认头像 -->
+                        <div class="w-16 h-16 rounded-full bg-gray-100 border-2 border-white shadow-sm flex items-center justify-center overflow-hidden mr-4">
+                            <i class="fa-solid fa-user text-3xl text-gray-300 mt-2"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 mb-1">138 **** 8888</h2>
+                            <div class="flex items-center space-x-2">
+                                <span class="vip-gradient text-white text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center shadow-sm">
+                                    <i class="fa-solid fa-crown mr-1"></i> PRO 会员
+                                </span>
+                                <span class="text-xs text-gray-500">2026-12-31 到期</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 设置按钮 -->
+                    <div class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 cursor-pointer">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 算力卡片 (显示算力、规则、充值) -->
+            <div class="px-6 py-4 -mt-4 relative z-20">
+                <div class="dark-card-gradient rounded-[24px] p-5 text-white apple-shadow">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-2 opacity-80 cursor-pointer hover:opacity-100 transition-opacity">
+                            <span class="text-sm">我的算力</span>
+                            <i class="fa-regular fa-circle-question text-xs"></i>
+                        </div>
+                        <div class="text-xs text-vip font-semibold bg-white/10 px-2 py-1 rounded-md backdrop-blur-sm cursor-pointer">
+                            算力规则
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-end">
+                        <div class="text-4xl font-bold tracking-tight font-mono">1,250</div>
+                        <button class="vip-gradient text-gray-900 px-5 py-2 rounded-full text-sm font-bold shadow-md active:scale-95 transition-transform flex items-center">
+                            <i class="fa-solid fa-bolt mr-1"></i> 立即充值
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 我的收益/资产网格 -->
+            <div class="px-6 pb-4">
+                <div class="bg-white rounded-[24px] p-4 apple-shadow flex justify-around items-center">
+                    <div class="flex flex-col items-center cursor-pointer p-2 rounded-xl hover:bg-gray-50 transition-colors w-1/3">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-lg mb-2">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <div class="text-sm font-bold text-gray-900">128.50</div>
+                        <div class="text-[10px] text-gray-500 mt-0.5">米筐 (元)</div>
+                    </div>
+                    
+                    <div class="w-px h-10 bg-gray-100"></div>
+                    
+                    <div class="flex flex-col items-center cursor-pointer p-2 rounded-xl hover:bg-gray-50 transition-colors w-1/3">
+                        <div class="w-10 h-10 rounded-full bg-green-50 text-green-500 flex items-center justify-center text-lg mb-2">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="text-sm font-bold text-gray-900">4,520</div>
+                        <div class="text-[10px] text-gray-500 mt-0.5">流量 (次)</div>
+                    </div>
+                    
+                    <div class="w-px h-10 bg-gray-100"></div>
+
+                    <div class="flex flex-col items-center cursor-pointer p-2 rounded-xl hover:bg-gray-50 transition-colors w-1/3">
+                        <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center text-lg mb-2">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="text-sm font-bold text-gray-900">16</div>
+                        <div class="text-[10px] text-gray-500 mt-0.5">知识 (篇)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 列表菜单 -->
+            <div class="px-6 space-y-4">
+                
+                <!-- 菜单组 1: 钱包、订单、计费 -->
+                <div class="bg-white rounded-[24px] apple-shadow overflow-hidden">
+                    <div class="flex items-center justify-between p-4 border-b border-gray-50 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-wallet text-blue-500 w-6 text-center mr-3 text-lg"></i>
+                            <span class="text-[15px] font-medium text-gray-900">我的钱包</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-4 border-b border-gray-50 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-file-invoice-dollar text-indigo-500 w-6 text-center mr-3 text-lg"></i>
+                            <span class="text-[15px] font-medium text-gray-900">我的订单</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-clock-rotate-left text-teal-500 w-6 text-center mr-3 text-lg"></i>
+                            <span class="text-[15px] font-medium text-gray-900">计费历史</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- 菜单组 2: 团队、资料 -->
+                <div class="bg-white rounded-[24px] apple-shadow overflow-hidden">
+                    <div class="flex items-center justify-between p-4 border-b border-gray-50 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors" onclick="window.location.href='ai-youmi-team.html'">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-users text-orange-500 w-6 text-center mr-3 text-lg"></i>
+                            <span class="text-[15px] font-medium text-gray-900">我的团队</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-xs text-gray-400 mr-2">128人</span>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-id-card text-rose-500 w-6 text-center mr-3 text-lg"></i>
+                            <span class="text-[15px] font-medium text-gray-900">我的资料</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-red-500 mr-2"></span>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 菜单组 3: 声音、形象 -->
+                <div class="bg-white rounded-[24px] apple-shadow overflow-hidden">
+                    <div class="flex items-center justify-between p-4 border-b border-gray-50 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-microphone-lines text-cyan-500 w-6 text-center mr-3 text-lg"></i>
+                            <span class="text-[15px] font-medium text-gray-900">我的声音</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-xs text-gray-400 mr-2">已克隆 2 个</span>
+                            <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-user-astronaut text-purple-500 w-6 text-center mr-3 text-lg"></i>
+                            <span class="text-[15px] font-medium text-gray-900">我的形象</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- 底部留白 -->
+            <div class="h-8 w-full"></div>
+        </div>
+
+        <!-- Tabbar 底部导航栏 -->
+        <div class="absolute bottom-0 w-full h-24 glass-effect border-t border-gray-200/50 pb-6 px-6 flex justify-between items-center z-50 rounded-b-[32px]">
+            <!-- 首页 -->
+            <div class="flex flex-col items-center justify-center w-16 cursor-pointer text-gray-400 hover:text-gray-900 transition-colors" onclick="window.location.href='ai-youmi-prototype.html'">
+                <i class="fa-solid fa-house text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">首页</span>
+            </div>
+
+            <!-- 分享赚米 (突出显示) -->
+            <div class="relative flex flex-col items-center justify-center cursor-pointer group" onclick="window.location.href='ai-youmi-share-prototype.html'">
+                <div class="w-14 h-14 rounded-full tab-prominent flex items-center justify-center border-4 border-white/50 backdrop-blur-md">
+                    <i class="fa-solid fa-share-nodes text-2xl"></i>
+                </div>
+                <span class="text-[10px] font-bold text-gray-900 mt-1">分享赚米</span>
+            </div>
+
+            <!-- 我的 (高亮) -->
+            <div class="flex flex-col items-center justify-center w-16 cursor-pointer text-blue-500" onclick="window.location.href='ai-youmi-profile-prototype.html'">
+                <i class="fa-solid fa-user text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">我的</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

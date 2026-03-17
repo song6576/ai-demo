@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai有米 - 分享赚米</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 苹果风格字体和基础设置 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 模拟手机外壳 */
+        .phone-mockup {
+            width: 390px;
+            height: 844px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #e5e5ea;
+        }
+
+        /* 隐藏滚动条 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 毛玻璃效果 */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* 苹果风平滑阴影 */
+        .apple-shadow {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+        
+        .apple-shadow-hover:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        /* 突出显示的Tab栏按钮 */
+        .tab-prominent {
+            background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+            box-shadow: 0 8px 16px rgba(0, 122, 255, 0.3);
+            color: white;
+            transform: translateY(-10px);
+        }
+
+        /* 虚线边框 */
+        .dashed-border {
+            background-image: dashed;
+            border: 2px dashed #d1d5db;
+        }
+
+        /* Toast 动画 */
+        .toast-enter {
+            opacity: 0;
+            transform: translate(-50%, 20px) scale(0.9);
+        }
+        .toast-enter-active {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+            transition: opacity 300ms, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .toast-exit {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+        }
+        .toast-exit-active {
+            opacity: 0;
+            transform: translate(-50%, -20px) scale(0.9);
+            transition: opacity 300ms, transform 300ms ease-in;
+        }
+
+        /* 弹窗动画 */
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-mockup">
+        <!-- 状态栏占位 -->
+        <div class="h-12 w-full flex justify-between items-center px-6 text-xs font-semibold z-50 glass-effect absolute top-0">
+            <span>9:41</span>
+            <div class="flex space-x-2">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="flex-1 overflow-y-auto hide-scrollbar pt-12 pb-24 bg-[#fbfbfd]">
+            
+            <!-- 头部标题 -->
+            <div class="px-6 pt-4 pb-4 flex justify-between items-end">
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight text-gray-900">分享赚米</h1>
+                    <p class="text-gray-500 text-sm mt-1">邀请好友，享丰厚算力与现金奖励</p>
+                </div>
+                <div class="text-blue-500 text-sm font-medium cursor-pointer mb-1 hover:text-blue-600 transition-colors" onclick="window.location.href='ai-youmi-income-detail.html'">
+                    收益明细
+                </div>
+            </div>
+
+            <!-- 1. 收益卡片 -->
+            <div class="px-6 py-2">
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[28px] p-6 text-white apple-shadow relative overflow-hidden">
+                    <!-- 背景光晕装饰 -->
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white opacity-10 rounded-full blur-2xl"></div>
+                    <div class="absolute bottom-0 left-0 -mb-8 -ml-8 w-24 h-24 bg-white opacity-10 rounded-full blur-xl"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-white/80 text-sm font-medium">可提现收益 (元)</span>
+                            <i class="fa-regular fa-eye text-white/70 cursor-pointer" onclick="showToast('金额已隐藏')"></i>
+                        </div>
+                        <div class="flex justify-between items-end mb-6">
+                            <div class="text-4xl font-bold tracking-tight">8,842<span class="text-2xl">.50</span></div>
+                            <button onclick="window.location.href='ai-youmi-withdraw.html'" class="bg-white text-blue-600 px-4 py-1.5 rounded-full text-sm font-bold shadow-sm active:scale-95 transition-transform">
+                                立即提现
+                            </button>
+                        </div>
+                        
+                        <div class="h-px w-full bg-white/20 mb-4"></div>
+                        
+                        <div class="flex justify-between text-sm">
+                            <div>
+                                <div class="text-white/70 mb-1">今日收益</div>
+                                <div class="font-semibold">+125.00</div>
+                            </div>
+                            <div>
+                                <div class="text-white/70 mb-1">累计收益</div>
+                                <div class="font-semibold">12,500.00</div>
+                            </div>
+                            <div>
+                                <div class="text-white/70 mb-1">待结算</div>
+                                <div class="font-semibold">340.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 邀请码与分享 -->
+            <div class="px-6 py-3">
+                <div class="bg-white rounded-[24px] p-5 apple-shadow">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-base font-bold text-gray-900">我的专属邀请</h3>
+                    </div>
+                    
+                    <!-- 邀请码区域 -->
+                    <div class="flex items-center justify-between dashed-border rounded-2xl p-4 mb-4 bg-gray-50 cursor-pointer active:bg-gray-100 transition-colors" onclick="showToast('邀请码 A8F9K2 已复制到剪贴板')">
+                        <div>
+                            <div class="text-xs text-gray-500 mb-1">专属邀请码</div>
+                            <div class="text-2xl font-black text-gray-900 tracking-widest">A8F9K2</div>
+                        </div>
+                        <button class="w-10 h-10 rounded-full bg-white text-gray-700 apple-shadow flex items-center justify-center pointer-events-none text-sm">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- 操作按钮 -->
+                    <div class="flex space-x-3">
+                        <button onclick="showToast('专属邀请链接已复制')" class="flex-1 bg-blue-50 text-blue-600 py-3 rounded-xl font-semibold text-sm flex items-center justify-center active:bg-blue-100 transition-colors">
+                            <i class="fa-solid fa-link mr-2"></i> 复制链接
+                        </button>
+                        <button onclick="openPosterModal()" class="flex-1 bg-gray-900 text-white py-3 rounded-xl font-semibold text-sm flex items-center justify-center active:bg-gray-800 transition-colors">
+                            <i class="fa-solid fa-qrcode mr-2"></i> 生成海报
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 我的团队 -->
+            <div class="px-6 py-3">
+                <div class="bg-white rounded-[24px] p-5 apple-shadow flex flex-col cursor-pointer apple-shadow-hover" onclick="window.location.href='ai-youmi-team.html'">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center mr-2">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-gray-900">我的团队 <span class="text-blue-500 text-sm ml-1">(328人)</span></h3>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-300 text-sm"></i>
+                    </div>
+                    
+                    <div class="flex divide-x divide-gray-100">
+                        <div class="flex-1 text-center pr-2">
+                            <div class="text-xl font-bold text-gray-900 mb-1">86</div>
+                            <div class="text-xs text-gray-500">直推成员</div>
+                        </div>
+                        <div class="flex-1 text-center px-2">
+                            <div class="text-xl font-bold text-gray-900 mb-1">242</div>
+                            <div class="text-xs text-gray-500">间推成员</div>
+                        </div>
+                        <div class="flex-1 text-center pl-2">
+                            <div class="text-xl font-bold text-green-500 mb-1">+12</div>
+                            <div class="text-xs text-gray-500">今日新增</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 邀请规则 -->
+            <div class="px-6 py-3 mb-4">
+                <h3 class="text-sm font-bold text-gray-900 mb-3 px-1">邀请规则</h3>
+                <div class="bg-gray-50 rounded-[20px] p-5">
+                    <ul class="space-y-3 text-xs text-gray-500 leading-relaxed">
+                        <li class="flex items-start">
+                            <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-[10px] font-bold mr-2 mt-0.5 shrink-0">1</span>
+                            <span>好友通过您的邀请码或专属链接注册成功，即成为您的直推成员。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-[10px] font-bold mr-2 mt-0.5 shrink-0">2</span>
+                            <span>直推成员在平台产生充值或消费，您将获得 <span class="text-red-500 font-semibold">20%</span> 的现金或算力返佣奖励。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-[10px] font-bold mr-2 mt-0.5 shrink-0">3</span>
+                            <span>直推成员邀请的好友（间推成员）消费，您还可获得 <span class="text-red-500 font-semibold">5%</span> 的间接返佣。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center text-[10px] font-bold mr-2 mt-0.5 shrink-0">4</span>
+                            <span>收益满 100 元即可申请提现，支持微信和支付宝，T+1 到账。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Tabbar 底部导航栏 -->
+        <div class="absolute bottom-0 w-full h-24 glass-effect border-t border-gray-200/50 pb-6 px-6 flex justify-between items-center z-50 rounded-b-[32px]">
+            <!-- 首页 -->
+            <div class="flex flex-col items-center justify-center w-16 cursor-pointer text-gray-400 hover:text-gray-900 transition-colors" onclick="window.location.href='ai-youmi-prototype.html'">
+                <i class="fa-solid fa-house text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">首页</span>
+            </div>
+
+            <!-- 分享赚米 (突出显示) -->
+            <div class="relative flex flex-col items-center justify-center cursor-pointer group" onclick="window.location.href='ai-youmi-share-prototype.html'">
+                <div class="w-14 h-14 rounded-full tab-prominent flex items-center justify-center border-4 border-white/50 backdrop-blur-md">
+                    <i class="fa-solid fa-share-nodes text-2xl"></i>
+                </div>
+                <span class="text-[10px] font-bold text-blue-600 mt-1">分享赚米</span>
+            </div>
+
+            <!-- 我的 -->
+            <div class="flex flex-col items-center justify-center w-16 cursor-pointer text-gray-400 hover:text-gray-900 transition-colors" onclick="window.location.href='ai-youmi-profile-prototype.html'">
+                <i class="fa-solid fa-user text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">我的</span>
+            </div>
+        </div>
+
+        <!-- 交互组件：Toast 提示 -->
+        <div id="toast" class="absolute top-20 left-1/2 -translate-x-1/2 bg-gray-900/90 text-white px-5 py-3 rounded-full text-sm shadow-xl z-[100] hidden toast-enter">
+            <span id="toast-message">操作成功</span>
+        </div>
+
+        <!-- 交互组件：生成海报弹窗 Modal -->
+        <div id="poster-modal" class="modal-overlay absolute inset-0 z-[100] bg-black/40 backdrop-blur-sm flex justify-center items-center rounded-[40px] px-6">
+            <div class="modal-content w-full bg-white rounded-[32px] p-5 relative apple-shadow flex flex-col items-center">
+                <!-- 关闭按钮 -->
+                <div class="absolute top-4 right-4 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 cursor-pointer active:scale-95 transition-transform" onclick="closePosterModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+
+                <h3 class="text-lg font-bold text-gray-900 mb-4 mt-2">您的专属海报</h3>
+                
+                <!-- 海报预览区域 -->
+                <div class="w-full h-[360px] bg-gradient-to-br from-blue-500 to-purple-600 rounded-[24px] p-6 flex flex-col justify-between relative overflow-hidden shadow-inner">
+                    <!-- 装饰 -->
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white opacity-10 rounded-full blur-2xl"></div>
+                    
+                    <div>
+                        <h2 class="text-white text-2xl font-bold tracking-wider">Ai有米</h2>
+                        <p class="text-white/80 text-sm mt-1">开启智能轻创，让变现更简单</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center">
+                        <!-- 二维码占位 -->
+                        <div class="w-16 h-16 bg-white rounded-xl p-1 flex items-center justify-center shadow-sm shrink-0">
+                            <i class="fa-solid fa-qrcode text-3xl text-gray-900"></i>
+                        </div>
+                        <div class="ml-4 flex-1">
+                            <p class="text-white/70 text-xs mb-1">长按扫码加入，邀请码：</p>
+                            <p class="text-white text-xl font-black tracking-widest drop-shadow-md">A8F9K2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 动作按钮 -->
+                <button onclick="savePoster()" class="w-full mt-5 bg-gray-900 text-white py-3.5 rounded-xl font-bold text-[15px] flex items-center justify-center active:scale-95 transition-transform">
+                    <i class="fa-solid fa-download mr-2"></i> 保存海报到相册
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 交互脚本 -->
+    <script>
+        let toastTimeout;
+
+        // 显示 Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            
+            // 清除之前的定时器
+            if (toastTimeout) clearTimeout(toastTimeout);
+            
+            // 显示 Toast
+            toast.classList.remove('hidden');
+            
+            // 触发下一帧渲染以应用过渡效果
+            requestAnimationFrame(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-enter-active');
+            });
+
+            // 2.5秒后隐藏
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('toast-enter-active');
+                toast.classList.add('toast-exit-active');
+                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('toast-exit-active');
+                    toast.classList.add('toast-enter');
+                }, 300); // 等待淡出动画完成
+            }, 2500);
+        }
+
+        // 打开海报弹窗
+        function openPosterModal() {
+            const modal = document.getElementById('poster-modal');
+            modal.classList.add('active');
+        }
+
+        // 关闭海报弹窗
+        function closePosterModal() {
+            const modal = document.getElementById('poster-modal');
+            modal.classList.remove('active');
+        }
+
+        // 保存海报动作
+        function savePoster() {
+            closePosterModal();
+            setTimeout(() => {
+                showToast('海报已成功保存到系统相册');
+            }, 300);
+        }
+    </script>
+</body>
+</html>

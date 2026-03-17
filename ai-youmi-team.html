@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai有米 - 我的团队</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 基础设置与手机壳 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .phone-mockup {
+            width: 390px;
+            height: 844px;
+            background-color: #fbfbfd;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #e5e5ea;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .apple-shadow { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body>
+    <div class="phone-mockup">
+        <!-- 状态栏与导航栏 -->
+        <div class="glass-effect z-50 sticky top-0 w-full">
+            <div class="h-12 w-full flex justify-between items-center px-6 text-xs font-semibold">
+                <span>9:41</span>
+                <div class="flex space-x-2">
+                    <i class="fa-solid fa-signal"></i>
+                    <i class="fa-solid fa-wifi"></i>
+                    <i class="fa-solid fa-battery-full"></i>
+                </div>
+            </div>
+            <!-- 顶部导航 -->
+            <div class="h-11 flex items-center justify-between px-4 pb-2">
+                <div class="w-8 h-8 flex items-center justify-center cursor-pointer text-gray-800" onclick="window.history.back()">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </div>
+                <div class="text-[17px] font-bold text-gray-900">我的团队</div>
+                <div class="w-8 text-right text-sm text-gray-500 cursor-pointer"></div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto hide-scrollbar px-5 py-4">
+            <!-- 核心数据看板 -->
+            <div class="bg-gradient-to-br from-orange-400 to-red-500 rounded-[24px] p-5 text-white apple-shadow mb-6">
+                <div class="text-sm text-white/80 mb-1">团队总人数 (人)</div>
+                <div class="text-4xl font-bold mb-4">328</div>
+                
+                <div class="flex divide-x divide-white/20 border-t border-white/20 pt-4">
+                    <div class="flex-1">
+                        <div class="text-xs text-white/80 mb-1">直推成员</div>
+                        <div class="text-lg font-semibold">86</div>
+                    </div>
+                    <div class="flex-1 pl-4">
+                        <div class="text-xs text-white/80 mb-1">间推成员</div>
+                        <div class="text-lg font-semibold">242</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成员列表 Tab -->
+            <div class="flex space-x-6 mb-4 px-2 border-b border-gray-200">
+                <div class="pb-2 border-b-2 border-gray-900 text-gray-900 font-bold text-sm cursor-pointer">直推成员 (86)</div>
+                <div class="pb-2 border-b-2 border-transparent text-gray-400 font-medium text-sm cursor-pointer">间推成员 (242)</div>
+            </div>
+
+            <!-- 成员列表 -->
+            <div class="space-y-3">
+                <!-- 列表项 1 -->
+                <div class="bg-white rounded-2xl p-4 apple-shadow flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center mr-3 font-bold">王</div>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm flex items-center">
+                                138****1234
+                                <span class="ml-2 bg-yellow-100 text-yellow-700 text-[10px] px-1.5 py-0.5 rounded">PRO</span>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">注册时间: 2026-03-15</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-bold text-red-500">+15.00</div>
+                        <div class="text-[10px] text-gray-400">贡献收益</div>
+                    </div>
+                </div>
+
+                <!-- 列表项 2 -->
+                <div class="bg-white rounded-2xl p-4 apple-shadow flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-green-100 text-green-500 flex items-center justify-center mr-3 font-bold">李</div>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm flex items-center">
+                                159****8877
+                                <span class="ml-2 bg-gray-100 text-gray-600 text-[10px] px-1.5 py-0.5 rounded">普通</span>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">注册时间: 2026-03-14</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-bold text-gray-900">0.00</div>
+                        <div class="text-[10px] text-gray-400">贡献收益</div>
+                    </div>
+                </div>
+                
+                <!-- 列表项 3 -->
+                <div class="bg-white rounded-2xl p-4 apple-shadow flex items-center justify-between opacity-70">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-500 flex items-center justify-center mr-3 font-bold">张</div>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm flex items-center">135****9900</div>
+                            <div class="text-xs text-gray-500 mt-1">注册时间: 2026-03-10</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm font-bold text-red-500">+2.50</div>
+                        <div class="text-[10px] text-gray-400">贡献收益</div>
+                    </div>
+                </div>
+                
+                <!-- 底部提示 -->
+                <div class="text-center text-xs text-gray-400 py-4">没有更多数据了</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
